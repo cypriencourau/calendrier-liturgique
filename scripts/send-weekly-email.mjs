@@ -54,10 +54,12 @@ function todayIn(timeZone) {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 
-// Lundi qui suit (le lendemain si on est dimanche).
+// Lundi de la semaine à annoncer : le lendemain si on est dimanche, le jour même
+// si on est déjà lundi (GitHub retarde parfois la tâche du dimanche de plusieurs
+// heures, au point qu'elle tombe le lundi à Manille), sinon le lundi qui suit.
 function nextMonday(iso) {
   const dow = toDate(iso).getUTCDay();
-  return addDays(iso, ((8 - dow) % 7) || 7);
+  return addDays(iso, (8 - dow) % 7);
 }
 
 function stripObit(name) { return name.replace(/\s*\(†[^)]*\)\s*$/, ''); }
